@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bear Run</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="page-title">Rilakkuma & Korilakkuma Run (Fan Game)</div>
+
+<div id="stage">
+    <canvas id="gameCanvas" width="960" height="540"></canvas>
+
+    <!-- 메뉴 오버레이 -->
+    <div id="menu" class="overlay">
+        <div class="panel menu-panel">
+            <div class="game-title">Bear & Cub<br>Forest Run</div>
+            <div class="mode-buttons">
+                <button class="mode-btn easy" data-mode="easy">EASY</button>
+                <button class="mode-btn normal" data-mode="normal">NORMAL</button>
+                <button class="mode-btn hard" data-mode="hard">HARD</button>
+                <button class="mode-btn auto" data-mode="auto">AUTO</button>
+            </div>
+            <div class="best-score">🏆 BEST SCORE : <span id="bestDisplay">0</span></div>
+        </div>
+    </div>
+
+    <!-- 플레이 중 HUD -->
+    <div id="hud" class="hidden">
+        <div class="hud-pill hud-score">SCORE : <span id="scoreDisplay">0</span></div>
+        <div class="hud-pill hud-hearts" id="heartsDisplay">❤️❤️❤️</div>
+    </div>
+
+    <!-- 게임오버 오버레이 -->
+    <div id="gameover" class="overlay hidden">
+        <div class="panel gameover-panel">
+            <h2>GAME OVER</h2>
+            <div class="go-score">SCORE : <span id="finalScore">0</span></div>
+            <div class="go-best">BEST &nbsp;: <span id="finalBest">0</span></div>
+            <div class="go-buttons">
+                <button id="retryBtn">RETRY</button>
+                <button id="menuBtn">MENU</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

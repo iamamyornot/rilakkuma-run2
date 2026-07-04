@@ -1,0 +1,173 @@
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    min-height:100vh;
+    background:linear-gradient(#cdeffd,#fef6e4);
+    font-family:'Trebuchet MS','Apple SD Gothic Neo',Arial,sans-serif;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:24px 0 60px;
+}
+
+#page-title{
+    font-size:20px;
+    font-weight:bold;
+    color:#6b4a2f;
+    margin-bottom:14px;
+    text-shadow:0 1px 0 #fff;
+}
+
+#stage{
+    position:relative;
+    width:960px;
+    max-width:96vw;
+    aspect-ratio:960/540;
+    border-radius:26px;
+    overflow:hidden;
+    border:8px solid #a9764f;
+    box-shadow:0 12px 30px rgba(0,0,0,.25), inset 0 0 0 4px #fff6e6;
+}
+
+canvas{
+    width:100%;
+    height:100%;
+    display:block;
+}
+
+/* ---------- 공통 오버레이 ---------- */
+.overlay{
+    position:absolute;
+    inset:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:rgba(20,30,20,.18);
+}
+
+.panel{
+    background:#fffaf1;
+    border-radius:24px;
+    padding:28px 40px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,.2);
+    border:4px solid #f1d9b0;
+}
+
+.hidden{
+    display:none !important;
+}
+
+/* ---------- 메뉴 ---------- */
+.game-title{
+    font-size:30px;
+    font-weight:900;
+    color:#6b4a2f;
+    line-height:1.25;
+    margin-bottom:18px;
+    text-shadow:0 2px 0 #fff2d8;
+}
+
+.mode-buttons{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    margin-bottom:16px;
+}
+
+.mode-btn{
+    padding:12px 60px;
+    font-size:18px;
+    font-weight:bold;
+    border:none;
+    border-radius:14px;
+    cursor:pointer;
+    color:#fff;
+    box-shadow:0 4px 0 rgba(0,0,0,.15);
+    transition:transform .12s;
+    letter-spacing:1px;
+}
+
+.mode-btn:hover{
+    transform:translateY(-2px) scale(1.03);
+}
+
+.mode-btn:active{
+    transform:translateY(1px);
+}
+
+.mode-btn.easy{ background:#7bc96f; }
+.mode-btn.normal{ background:#f0b93d; }
+.mode-btn.hard{ background:#ef7272; }
+.mode-btn.auto{ background:#b088e8; }
+
+.best-score{
+    font-size:16px;
+    font-weight:bold;
+    color:#8a6a3d;
+}
+
+/* ---------- 인게임 HUD ---------- */
+#hud{
+    position:absolute;
+    top:14px;
+    left:14px;
+    right:14px;
+    display:flex;
+    justify-content:space-between;
+    pointer-events:none;
+}
+
+.hud-pill{
+    background:rgba(255,250,241,.9);
+    border:3px solid #f1d9b0;
+    border-radius:999px;
+    padding:8px 18px;
+    font-weight:bold;
+    font-size:16px;
+    color:#6b4a2f;
+    box-shadow:0 3px 8px rgba(0,0,0,.12);
+}
+
+/* ---------- 게임오버 ---------- */
+.gameover-panel h2{
+    margin:0 0 10px;
+    color:#e05b5b;
+    font-size:32px;
+    letter-spacing:1px;
+}
+
+.go-score,.go-best{
+    font-size:18px;
+    font-weight:bold;
+    color:#6b4a2f;
+    margin:4px 0;
+}
+
+.go-buttons{
+    margin-top:18px;
+    display:flex;
+    gap:12px;
+    justify-content:center;
+}
+
+#retryBtn,#menuBtn{
+    padding:12px 26px;
+    font-size:16px;
+    font-weight:bold;
+    border:none;
+    border-radius:14px;
+    cursor:pointer;
+    color:#fff;
+    box-shadow:0 4px 0 rgba(0,0,0,.15);
+}
+
+#retryBtn{ background:#7bc96f; }
+#menuBtn{ background:#f0b93d; }
+
+#retryBtn:hover,#menuBtn:hover{
+    transform:translateY(-2px) scale(1.03);
+}
